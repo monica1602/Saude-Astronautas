@@ -13,7 +13,7 @@ const CH_EV = 'spacehealth-eventos';
 const CH_FILA = 'spacehealth-fila';
 
 const ler = (k, padrao) => { try { return JSON.parse(localStorage.getItem(k)) ?? padrao; } catch { return padrao; } };
-const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* armazenamento indisponível */ } };
+const gravar = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } };
 
 const base = gerarDados();
 let dados = [];
@@ -160,7 +160,8 @@ function renderBemEstar() {
 function salvarRegistro(ev) {
   ev.preventDefault();
   const f = new FormData(ev.target);
-  const ult = dados[dados.length - 1];
+  const regs = ler(CH_REG, []);
+  const ult = regs.length ? regs[regs.length - 1] : base[base.length - 1];
   const prox = new Date(Date.parse(ult.data) + 86400000).toISOString().slice(0, 10);
   const num = (n) => { const v = f.get(n); return v === '' || v === null ? null : Number(String(v).replace(',', '.')); };
   const reg = { dia: ult.dia + 1, data: prox, origemPadrao: 'manual', origem: {}, sintomas: f.getAll('sintomas'), nota: String(f.get('nota') || '').trim() };
@@ -171,9 +172,11 @@ function salvarRegistro(ev) {
     $('#f-msg').textContent = `Verifique: ${invalidos.map((k) => INDICADORES[k].curto).join(', ')} fora da faixa possível.`;
     return;
   }
-  const regs = ler(CH_REG, []);
   regs.push(reg);
-  gravar(CH_REG, regs);
+  if (!gravar(CH_REG, regs)) {
+    $('#f-msg').textContent = 'Não foi possível salvar: o armazenamento do navegador está indisponível ou cheio. Seus dados continuam no formulário.';
+    return;
+  }
   montarDados();
   dia = dados.length - 1;
   registrarEvento('registro', `Registro manual do dia ${reg.dia} salvo${reg.sintomas.length ? ` (sintomas: ${reg.sintomas.join(', ')})` : ''}.`);
@@ -304,14 +307,18 @@ function iniciar() {
   $('#h-ind2').addEventListener('change', renderHistorico);
 
   $('#dia').addEventListener('input', (e) => { dia = Number(e.target.value); renderTudo(); });
+  const enviarFila = () => {
+    const fila = ler(CH_FILA, []);
+    if (!fila.length) return false;
+    registrarEvento('sync', `Conexão restabelecida: ${fila.length} pacote(s) da fila enviados (simulação).`);
+    gravar(CH_FILA, []);
+    $('#r-msg').textContent = `Conexão restabelecida: ${fila.length} pacote(s) enviados.`;
+    return true;
+  };
+  if (!$('#offline').checked) enviarFila();
   $('#offline').addEventListener('change', (e) => {
     if (!e.target.checked) {
-      const fila = ler(CH_FILA, []);
-      if (fila.length) {
-        registrarEvento('sync', `Conexão restabelecida: ${fila.length} pacote(s) da fila enviados (simulação).`);
-        gravar(CH_FILA, []);
-        $('#r-msg').textContent = `Conexão restabelecida: ${fila.length} pacote(s) enviados.`;
-      } else registrarEvento('conexao', 'Conexão restabelecida.');
+      if (!enviarFila()) registrarEvento('conexao', 'Conexão restabelecida.');
     } else registrarEvento('conexao', 'Perda de comunicação simulada. Funções essenciais continuam disponíveis.');
     renderBarra();
   });
