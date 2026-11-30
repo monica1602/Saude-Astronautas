@@ -109,3 +109,19 @@ test('linha de base usa só dias até o dia exibido', () => {
   assert.equal(M.linhaDeBase(dados, 'fc', 1), null);
   assert.equal(M.linhaDeBase(dados, 'fc', 2).n, 3);
 });
+
+test('alerta isolado de sono/recuperação não some sem padrão combinado', () => {
+  const d = gerarDados().slice(0, 10);
+  d[9] = { ...d[9], fc: 90 };
+  const al = M.gerarAlertas(d, 9);
+  assert.ok(!al.some((a) => a.id === 'padrao-sono-fadiga'));
+  assert.ok(al.some((a) => a.id === 'alerta-fc'));
+});
+
+test('medição ausente interrompe a contagem de dias seguidos', () => {
+  const d = gerarDados().slice(0, 12);
+  const b = M.linhaDeBase(d, 'fc');
+  const v = Math.round(b.mediana + 2.5 * b.escala);
+  d[9] = { ...d[9], fc: v }; d[10] = { ...d[10], fc: null }; d[11] = { ...d[11], fc: v };
+  assert.equal(M.avaliar(d, 'fc', 11).seguidos, 1);
+});

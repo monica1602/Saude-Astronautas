@@ -148,7 +148,10 @@ export function avaliar(dados, chave, ate = dados.length - 1) {
   // Dias consecutivos (incluindo hoje) com desvio preocupante >= limiar de atenção.
   for (let i = ate; i >= 0; i--) {
     const v = dados[i][chave];
-    if (!valido(chave, v)) continue;
+    if (!valido(chave, v)) {
+      if (ind.periodico && (v ?? null) === null) continue;
+      break;
+    }
     const zp = desvioPreocupante(chave, desvio(v, base));
     if (zp >= LIMIARES.atencao) res.seguidos++;
     else break;
@@ -197,8 +200,9 @@ const MENTAL_SONO_CARDIO = ['sono', 'qsono', 'fadiga', 'humor', 'estresse', 'vfc
 export function gerarAlertas(dados, ate = dados.length - 1) {
   const av = avaliarTodos(dados, ate);
   const alertas = [];
-  const alterados = av.filter((a) => MENTAL_SONO_CARDIO.includes(a.chave) && (a.estado === 'alerta' || a.estado === 'atencao'));
-  if (alterados.length >= 3) {
+  const candidatos = av.filter((a) => MENTAL_SONO_CARDIO.includes(a.chave) && (a.estado === 'alerta' || a.estado === 'atencao'));
+  const alterados = candidatos.length >= 3 ? candidatos : [];
+  if (alterados.length) {
     const fortes = alterados.filter((a) => a.estado === 'alerta').length;
     alertas.push({
       id: 'padrao-sono-fadiga',
