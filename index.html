@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpaceHealth AI — Saúde de Astronautas</title>
+  <meta name="description" content="Protótipo de monitoramento da saúde de astronautas em missões longas (NASA Space Apps Challenge 2026). Dados fictícios.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/icone.svg" alt="" width="34" height="34"> <span>SpaceHealth <b>AI</b></span></a>
+    <nav aria-label="Telas" id="nav">
+      <a href="#painel">Visão geral</a>
+      <a href="#corpo">Corpo</a>
+      <a href="#historico">Histórico</a>
+      <a href="#bemestar">Bem-estar</a>
+      <a href="#alertas">Alertas <span id="nav-qtd" class="qtd"></span></a>
+      <a href="#relatorio">Relatório</a>
+      <a href="projeto.html" class="nav-projeto">Projeto</a>
+    </nav>
+  </header>
+
+  <div class="faixa-aviso" role="note">
+    <b>Demonstração com dados fictícios.</b> Não é dispositivo médico, não faz diagnóstico e não substitui o protocolo médico da missão nem a equipe médica.
+  </div>
+
+  <section class="barra-missao" aria-label="Missão e dia exibido">
+    <div>
+      <div class="rotulo">Astronauta</div>
+      <div id="m-nome" class="valor-g"></div>
+      <div id="m-missao" class="mini"></div>
+    </div>
+    <div class="controle-dia">
+      <label for="dia">Dia da missão exibido: <b id="dia-txt"></b></label>
+      <input type="range" id="dia" min="0" max="29" step="1">
+      <div class="mini">Arraste para “voltar no tempo” e ver como a mudança aparece aos poucos.</div>
+    </div>
+    <div class="status-con">
+      <div class="rotulo">Comunicação com a Terra</div>
+      <div id="con" class="valor-g"></div>
+      <label class="mini"><input type="checkbox" id="offline"> Simular perda de comunicação</label>
+    </div>
+  </section>
+
+  <main id="conteudo">
+    <!-- Tela 1 -->
+    <section id="painel" class="tela" aria-labelledby="t-painel">
+      <h1 id="t-painel">Visão geral do dia</h1>
+      <p class="intro">Cada indicador é comparado com a <b>linha de base pessoal</b> da astronauta (primeiros 7 dias de registros), e não com tabelas genéricas.</p>
+      <div class="grade-2">
+        <div class="cartao">
+          <h2>Alertas relevantes</h2>
+          <div id="p-alertas"></div>
+        </div>
+        <div class="cartao">
+          <h2>Sistemas do corpo</h2>
+          <div id="p-sistemas" class="sistemas"></div>
+        </div>
+      </div>
+      <h2>Últimas medições e tendências</h2>
+      <div id="p-indicadores" class="indicadores"></div>
+      <div class="grade-2">
+        <div class="cartao">
+          <h2>Tarefas pendentes de hoje</h2>
+          <ul id="p-tarefas" class="tarefas"></ul>
+        </div>
+        <div class="cartao">
+          <h2>Resumo da semana</h2>
+          <div id="p-semana"></div>
+        </div>
+      </div>
+      <details class="legenda">
+        <summary>Como ler os estados</summary>
+        <ul>
+          <li><span class="selo estavel">✓ Estável</span> dentro da sua variação habitual.</li>
+          <li><span class="selo atencao">! Atenção</span> desvio moderado ou tendência consistente na direção que preocupa.</li>
+          <li><span class="selo alerta">▲ Alerta</span> desvio grande ou desvio moderado por 3 dias seguidos.</li>
+          <li><span class="selo falha">✕ Falha de sensor</span> valor impossível, ignorado nas análises.</li>
+          <li><span class="selo sem_dados">– Sem medição</span> nada registrado neste dia.</li>
+        </ul>
+        <p class="mini">Os estados usam ícone e texto, além da cor. Os limites são demonstrativos; em uso real, seriam definidos pela equipe médica.</p>
+      </details>
+    </section>
+
+    <!-- Tela 2 -->
+    <section id="corpo" class="tela" aria-labelledby="t-corpo">
+      <h1 id="t-corpo">Corpo humano interativo</h1>
+      <p class="intro">Clique (ou use Tab + Enter) em uma região para ver os indicadores daquele sistema. É uma <b>representação visual</b>, não um gêmeo digital fisiológico validado.</p>
+      <div class="grade-corpo">
+        <div class="cartao corpo-svg">
+          <svg viewBox="0 0 220 420" role="group" aria-label="Silhueta do corpo com regiões clicáveis" id="svg-corpo">
+            <g class="regiao" data-sistema="mental" tabindex="0" role="button" aria-label="Cabeça: psicológico e sono">
+              <circle cx="110" cy="45" r="32"/>
+            </g>
+            <g class="regiao" data-sistema="cardio" tabindex="0" role="button" aria-label="Tórax: cardiovascular">
+              <path d="M70 88 h80 q14 0 16 16 l4 76 h-120 l4 -76 q2 -16 16 -16z"/>
+            </g>
+            <g class="regiao" data-sistema="metabolico" tabindex="0" role="button" aria-label="Abdome: metabólico e nutricional">
+              <path d="M54 186 h112 l-4 60 h-104z"/>
+            </g>
+            <g class="regiao" data-sistema="musculo" tabindex="0" role="button" aria-label="Braços e pernas: musculoesquelético">
+              <path d="M52 96 l-26 120 l16 4 l26 -100z M168 96 l26 120 l-16 4 l-26 -100z M60 252 h44 l-6 160 h-26z M116 252 h44 l-12 160 h-26z"/>
+            </g>
+          </svg>
+          <button class="botao-amb regiao-btn" data-sistema="ambiente" type="button">Ambiente da cabine e radiação</button>
+        </div>
+        <div class="cartao" id="c-detalhe" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Tela 3 -->
+    <section id="historico" class="tela" aria-labelledby="t-hist">
+      <h1 id="t-hist">Histórico de saúde</h1>
+      <div class="filtros">
+        <label>Indicador <select id="h-ind"></select></label>
+        <label>Comparar com <select id="h-ind2"><option value="">(nenhum)</option></select></label>
+      </div>
+      <div class="cartao">
+        <div id="h-grafico"></div>
+        <p class="mini">Faixa sombreada: variação habitual (linha de base ± 2 unidades de variação). Pontos vazados: registros manuais. ✕: falha de sensor.</p>
+      </div>
+      <div class="grade-2">
+        <div class="cartao"><h2>Comparação entre períodos</h2><div id="h-periodos"></div></div>
+        <div class="cartao"><h2>Relação entre indicadores</h2><div id="h-corr"></div></div>
+      </div>
+      <details class="cartao"><summary>Ver tabela de dados (acessível)</summary><div id="h-tabela" class="tabela-rolagem"></div></details>
+    </section>
+
+    <!-- Tela 4 -->
+    <section id="bemestar" class="tela" aria-labelledby="t-bem">
+      <h1 id="t-bem">Saúde emocional e registro do dia</h1>
+      <p class="intro">Registro manual, privado e voluntário. O software <b>não</b> infere diagnósticos psicológicos a partir do comportamento.</p>
+      <div class="grade-2">
+        <form id="f-registro" class="cartao">
+          <h2>Novo registro (dia <span id="f-dia"></span>)</h2>
+          <fieldset class="escalas">
+            <legend>Como você está? (1 = muito ruim, 5 = muito bom)</legend>
+            <label>Humor <input type="range" name="humor" min="1" max="5" value="3"><output>3</output></label>
+            <label>Qualidade do sono <input type="range" name="qsono" min="1" max="5" value="3"><output>3</output></label>
+          </fieldset>
+          <fieldset class="escalas">
+            <legend>Quanto? (1 = nada, 5 = muito)</legend>
+            <label>Estresse <input type="range" name="estresse" min="1" max="5" value="3"><output>3</output></label>
+            <label>Fadiga <input type="range" name="fadiga" min="1" max="5" value="3"><output>3</output></label>
+          </fieldset>
+          <div class="campos">
+            <label>Horas de sono <input type="number" name="sono" step="0.1" min="0" max="14" inputmode="decimal"></label>
+            <label>Água (L) <input type="number" name="agua" step="0.1" min="0" max="8" inputmode="decimal"></label>
+            <label>FC repouso (bpm) <input type="number" name="fc" min="25" max="220"></label>
+            <label>Temperatura (°C) <input type="number" name="temp" step="0.1" min="34" max="42" inputmode="decimal"></label>
+          </div>
+          <fieldset>
+            <legend>Sintomas</legend>
+            <div class="sintomas">
+              <label><input type="checkbox" name="sintomas" value="dor de cabeça leve"> Dor de cabeça</label>
+              <label><input type="checkbox" name="sintomas" value="dificuldade para adormecer"> Dificuldade para adormecer</label>
+              <label><input type="checkbox" name="sintomas" value="cansaço ao acordar"> Cansaço ao acordar</label>
+              <label><input type="checkbox" name="sintomas" value="náusea"> Náusea</label>
+              <label><input type="checkbox" name="sintomas" value="dor nas costas"> Dor nas costas</label>
+              <label><input type="checkbox" name="sintomas" value="visão embaçada"> Visão embaçada</label>
+              <label><input type="checkbox" name="sintomas" value="congestão nasal"> Congestão nasal</label>
+              <label><input type="checkbox" name="sintomas" value="irritabilidade"> Irritabilidade</label>
+            </div>
+          </fieldset>
+          <label class="bloco">Anotações <textarea name="nota" rows="3" maxlength="500"></textarea></label>
+          <div class="acoes">
+            <button type="submit" class="botao">Salvar registro neste aparelho</button>
+            <button type="button" class="botao sec" id="f-limpar">Apagar meus registros</button>
+          </div>
+          <p class="mini" id="f-msg" role="status"></p>
+        </form>
+        <div>
+          <div class="cartao"><h2>Histórico de bem-estar</h2><div id="b-grafico"></div></div>
+          <div class="cartao">
+            <h2>Autocuidado (exemplos educativos)</h2>
+            <ul class="tarefas">
+              <li>Respiração lenta por alguns minutos antes de dormir.</li>
+              <li>Manter horários regulares de sono, quando a escala permitir.</li>
+              <li>Conversa agendada com família ou equipe de apoio psicológico.</li>
+              <li>Pausa de tela e luz mais fraca antes do período de sono.</li>
+            </ul>
+            <p class="mini">Sugestões gerais de bem-estar. Na missão real, seriam substituídas pelas atividades aprovadas pela equipe de saúde comportamental.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tela 5 -->
+    <section id="alertas" class="tela" aria-labelledby="t-alertas">
+      <h1 id="t-alertas">Alertas e orientações</h1>
+      <p class="intro">Alertas <b>demonstrativos</b>: mostram o que mudou, por que importa e o próximo passo segundo o protocolo aprovado. Nenhum alerta é um diagnóstico.</p>
+      <div id="a-lista"></div>
+    </section>
+
+    <!-- Tela 6 -->
+    <section id="relatorio" class="tela" aria-labelledby="t-rel">
+      <h1 id="t-rel">Relatório para a equipe médica</h1>
+      <div class="acoes">
+        <button class="botao" id="r-sync" type="button">Preparar pacote de sincronização</button>
+        <button class="botao sec" id="r-json" type="button">Exportar JSON</button>
+        <button class="botao sec" id="r-csv" type="button">Exportar CSV</button>
+        <button class="botao sec" id="r-imprimir" type="button">Imprimir / salvar PDF</button>
+      </div>
+      <p class="mini" id="r-msg" role="status"></p>
+      <div class="cartao" id="r-conteudo"></div>
+      <div class="grade-2">
+        <form class="cartao" id="r-revisao">
+          <h2>Revisão por profissional autorizado</h2>
+          <label class="bloco">Nome / função <input name="quem" required maxlength="80"></label>
+          <label class="bloco">Parecer <textarea name="parecer" rows="3" required maxlength="500"></textarea></label>
+          <button class="botao" type="submit">Registrar revisão</button>
+        </form>
+        <div class="cartao">
+          <h2>Registro de eventos (auditoria)</h2>
+          <ol id="r-eventos" class="eventos"></ol>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>SpaceHealth AI — protótipo educativo para o desafio “Create a Health Monitoring Software for Astronauts” (NASA Space Apps Challenge 2026). Todos os dados são fictícios. Funciona sem internet depois de carregado; os registros ficam apenas neste navegador.</p>
+    <p><a href="projeto.html">Ver o projeto completo: soluções, comparação, arquitetura e plano de 48 h</a> · <a href="https://github.com/monica1602/Sa-de-Astronautas">Código no GitHub</a></p>
+  </footer>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
