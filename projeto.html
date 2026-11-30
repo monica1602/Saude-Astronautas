@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projeto — SpaceHealth AI</title>
+  <meta name="description" content="Análise do desafio, 10 soluções, matriz comparativa, arquitetura, MVP e plano de 48 horas do SpaceHealth AI.">
+  <link rel="icon" href="img/icone.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+  <header class="topo">
+    <a class="marca" href="index.html"><img src="img/icone.svg" alt="" width="34" height="34"> <span>SpaceHealth <b>AI</b></span></a>
+    <nav aria-label="Telas">
+      <a href="index.html#painel">Abrir o protótipo</a>
+      <a href="projeto.html" aria-current="page">Projeto</a>
+    </nav>
+  </header>
+  <main id="conteudo" class="doc">
+    <h1>SpaceHealth AI — perceber a mudança antes que ela vire problema</h1>
+    <p class="intro">Projeto para o desafio <b>“Create a Health Monitoring Software for Astronauts”</b> do NASA Space Apps Challenge 2026. As notas e comparações desta página são <b>avaliações estimadas</b> da equipe, não resultados de testes. Os critérios oficiais de avaliação devem ser conferidos nas regras publicadas da edição 2026 em <a href="https://www.spaceappschallenge.org/">spaceappschallenge.org</a>.</p>
+
+    <nav class="cartao" aria-label="Sumário">
+      <ol class="sumario">
+        <li><a href="#p1">Resumo executivo</a></li>
+        <li><a href="#p2">Problemas e necessidades</a></li>
+        <li><a href="#p3">As 10 soluções</a></li>
+        <li><a href="#p4">Análise técnica individual</a></li>
+        <li><a href="#p5">Comparação de tecnologias</a></li>
+        <li><a href="#p6">Indicadores e fontes de dados</a></li>
+        <li><a href="#p7">Matriz comparativa e ranking</a></li>
+        <li><a href="#p8">As três melhores</a></li>
+        <li><a href="#p9">Solução recomendada</a></li>
+        <li><a href="#p10">Arquitetura técnica</a></li>
+        <li><a href="#p11">Estrutura do MVP</a></li>
+        <li><a href="#p12">Cronograma de 48 horas</a></li>
+        <li><a href="#p13">Demonstração com dados simulados</a></li>
+        <li><a href="#p14">Apresentação para os avaliadores</a></li>
+        <li><a href="#p15">Limitações, riscos e evolução</a></li>
+      </ol>
+    </nav>
+
+    <section id="p1">
+      <h2>1. Resumo executivo</h2>
+      <p>Em missões longas, como uma viagem a Marte, a comunicação com a Terra tem atraso de vários minutos e janelas limitadas. A astronauta precisa acompanhar a própria saúde e perceber quando algo mudou. Indicadores isolados raramente chamam atenção; o risco está nas <b>mudanças lentas e combinadas</b>.</p>
+      <p>O <b>SpaceHealth AI</b> reúne sinais vitais, sono, bem-estar e ambiente em um painel, compara cada valor com a <b>linha de base pessoal</b>, mostra tendências, gera alertas demonstrativos explicáveis e prepara relatórios para a equipe médica — tudo funcionando sem internet. Ele apoia a autonomia, mas <b>não diagnostica</b> nem substitui protocolos e profissionais.</p>
+      <div class="cartoes">
+        <div class="cartao"><h3>Descrição curta (PT)</h3><p>Painel offline de saúde para astronautas que compara cada indicador com a linha de base pessoal, destaca mudanças graduais e combinadas e organiza relatórios para a equipe médica na Terra.</p></div>
+        <div class="cartao"><h3>Short description (EN)</h3><p>An offline health dashboard for astronauts that compares every indicator with the crew member’s personal baseline, highlights gradual and combined changes, and packages reports for flight surgeons on Earth.</p></div>
+      </div>
+    </section>
+
+    <section id="p2">
+      <h2>2. Principais problemas e necessidades</h2>
+      <div class="tabela-rolagem"><table>
+        <thead><tr><th>Fator de risco</th><th>Necessidade do software</th></tr></thead>
+        <tbody>
+          <tr><td>Radiação espacial</td><td>Registrar dose diária e acumulada; destacar eventos.</td></tr>
+          <tr><td>Isolamento e confinamento</td><td>Diário de humor, estresse e fadiga, privado e voluntário.</td></tr>
+          <tr><td>Alterações gravitacionais, cardiovasculares, musculares e ósseas</td><td>Acompanhar FC, VFC, PA, força e exercício ao longo do tempo.</td></tr>
+          <tr><td>Distância da Terra e atraso de comunicação</td><td>Funcionar offline; pacotes priorizados para sincronizar depois.</td></tr>
+          <tr><td>Ambiente fechado</td><td>Mostrar CO₂ e temperatura da cabine junto dos dados de saúde.</td></tr>
+          <tr><td>Resposta imunológica, nutrição e metabolismo</td><td>Temperatura, hidratação, massa corporal e sintomas.</td></tr>
+          <tr><td>Sono e ritmo circadiano</td><td>Duração e qualidade do sono, com tendência.</td></tr>
+          <tr><td>Acesso limitado a profissionais</td><td>Explicações claras, orientação para o protocolo aprovado e relatório pronto para revisão.</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mini">Visão geral dos riscos: <a href="https://www.nasa.gov/hrp/">NASA Human Research Program</a> e <a href="https://humanresearchroadmap.nasa.gov/">NASA Human Research Roadmap</a>.</p>
+    </section>
+
+    <section id="p3">
+      <h2>3. As 10 soluções propostas</h2>
+      <div class="cartoes" id="lista-solucoes"></div>
+    </section>
+
+    <section id="p4">
+      <h2>4. Análise técnica individual</h2>
+      <p class="mini">Clique em cada solução para ver a ficha técnica.</p>
+      <div id="fichas"></div>
+    </section>
+
+    <section id="p5">
+      <h2>5. Comparação das tecnologias</h2>
+      <div class="tabela-rolagem"><table>
+        <thead><tr><th>Opção</th><th>Vantagens</th><th>Desvantagens</th><th>Uso recomendado</th></tr></thead>
+        <tbody>
+          <tr><td>Site estático (HTML/CSS/JS) — <b>usado neste protótipo</b></td><td>Funciona offline, sem servidor, publica grátis no GitHub Pages, roda em qualquer navegador.</td><td>Sem banco central; dados só no aparelho.</td><td>Demonstração do hackathon.</td></tr>
+          <tr><td>React + TypeScript + Tailwind + Recharts/Plotly</td><td>Componentes reutilizáveis, tipagem, bom para crescer.</td><td>Mais configuração e build.</td><td>Versão após o hackathon.</td></tr>
+          <tr><td>Python + FastAPI + SQLite/PostgreSQL</td><td>Pandas, NumPy, SciPy e scikit-learn para análise; API REST clara.</td><td>Precisa de servidor/processo local.</td><td>Backend de bordo e de terra.</td></tr>
+          <tr><td>Streamlit</td><td>Protótipo muito rápido em Python.</td><td>Menos controle de interface e acessibilidade; precisa de servidor Python; offline mais difícil.</td><td>Exploração de dados pela equipe.</td></tr>
+          <tr><td>Modelos de linguagem</td><td>Explicações em linguagem natural.</td><td>Podem inventar respostas; difícil validar; pesados para rodar a bordo.</td><td>Futuro, só para explicações, com limites.</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Recomendação para equipe pequena e 48 h:</b> site estático com a lógica de análise em um módulo testável (como aqui). Streamlit é uma boa alternativa se a equipe for só de Python, mas a aplicação web entrega melhor operação offline, acessibilidade e apresentação.</p>
+    </section>
+
+    <section id="p6">
+      <h2>6. Indicadores e fontes de dados</h2>
+      <p>Não inventamos valores de referência específicos para astronautas: o protótipo compara cada pessoa com ela mesma. <b>Limites clínicos devem ser definidos pelos profissionais responsáveis pela missão.</b></p>
+      <div class="tabela-rolagem"><table>
+        <thead><tr><th>Categoria</th><th>Indicador</th><th>Como medir</th><th>Por que importa</th><th>Limitação</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="3">A. Cardiovascular</td><td>FC de repouso</td><td>Vestível ou monitor, ao acordar</td><td>Reflete recuperação e adaptação cardiovascular</td><td>Afetada por postura, cafeína, estresse</td></tr>
+          <tr><td>VFC (RMSSD)</td><td>Sensor de FC com intervalos R-R</td><td>Indicador de recuperação e estresse</td><td>Grande variação entre pessoas; exige medição padronizada</td></tr>
+          <tr><td>PA e SpO₂</td><td>Esfigmomanômetro; oxímetro de pulso</td><td>Adaptação a fluidos e oxigenação</td><td>Oxímetro sofre com movimento e mau contato</td></tr>
+          <tr><td rowspan="2">B. Metabólica e nutricional</td><td>Hidratação, alimentação</td><td>Registro manual</td><td>Desidratação e déficit calórico</td><td>Autorrelato pode ser impreciso</td></tr>
+          <tr><td>Massa corporal</td><td>Equipamento específico de massa em microgravidade</td><td>Perda de massa</td><td>Balança comum não funciona em microgravidade</td></tr>
+          <tr><td>C. Musculoesquelética</td><td>Exercício, força de preensão</td><td>Registro do equipamento de exercício; dinamômetro</td><td>Perda muscular e óssea</td><td>Densidade óssea exige exames específicos</td></tr>
+          <tr><td>D. Psicológica</td><td>Humor, estresse, fadiga, sono</td><td>Escalas de autorrelato; vestível para sono</td><td>Isolamento e confinamento</td><td>Autorrelato; não permite diagnóstico</td></tr>
+          <tr><td>E. Ambiental</td><td>Radiação, CO₂, temperatura da cabine</td><td>Dosímetros e sensores da nave</td><td>Exposição e contexto</td><td>Correlação não prova causa</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Fontes públicas</h3>
+      <div class="tabela-rolagem"><table>
+        <thead><tr><th>Fonte</th><th>Tipo de informação</th><th>Uso no projeto</th><th>Acesso e limitações</th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://www.nasa.gov/hrp/">NASA Human Research Program</a></td><td>Riscos à saúde humana no espaço</td><td>Escolha de indicadores e textos educativos</td><td>Aberto; conteúdo de divulgação, não dados brutos</td></tr>
+          <tr><td><a href="https://humanresearchroadmap.nasa.gov/">NASA Human Research Roadmap</a></td><td>Riscos, lacunas e evidências</td><td>Justificar prioridades</td><td>Aberto; técnico</td></tr>
+          <tr><td><a href="https://lsda.jsc.nasa.gov/">NASA Life Sciences Data Archive</a></td><td>Dados de experimentos em ciências da vida</td><td>Referência futura para validar padrões</td><td>Dados humanos muitas vezes têm acesso restrito por privacidade</td></tr>
+          <tr><td><a href="https://osdr.nasa.gov/">NASA Open Science Data Repository (GeneLab)</a></td><td>Estudos ômicos, com animais, células e humanos</td><td>Contexto científico (não para limites clínicos)</td><td>Aberto; diferenciar estudos animais/celulares de dados humanos</td></tr>
+          <tr><td><a href="https://data.nasa.gov/">NASA Open Data Portal</a></td><td>Catálogo de conjuntos de dados da NASA</td><td>Buscar dados ambientais/operacionais</td><td>Aberto; poucos dados fisiológicos individuais</td></tr>
+          <tr><td><a href="https://ntrs.nasa.gov/">NASA Technical Reports Server</a></td><td>Relatórios técnicos</td><td>Referências de medicina aeroespacial</td><td>Aberto; documentos, não APIs de dados</td></tr>
+          <tr><td><a href="https://www.esa.int/Science_Exploration/Human_and_Robotic_Exploration">ESA — Human and Robotic Exploration</a></td><td>Pesquisa e divulgação da ESA</td><td>Contexto e materiais educativos</td><td>Aberto</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Dados do protótipo:</b> como dados fisiológicos individuais de astronautas não são públicos, o protótipo usa um <b>conjunto sintético</b> de 30 dias (gerado com semente fixa em <code>js/dados.js</code>), claramente identificado como fictício e que não pode ser usado como evidência clínica.</p>
+    </section>
+
+    <section id="p7">
+      <h2>7. Matriz comparativa e ranking</h2>
+      <p class="mini">Notas de 1 a 5, estimadas pela equipe. Pontuação ponderada = soma(nota × peso) ÷ 100.</p>
+      <div class="tabela-rolagem" id="matriz"></div>
+      <h3>Ranking para um hackathon de 48 horas</h3>
+      <div id="ranking"></div>
+      <details class="cartao"><summary>Justificativa das notas</summary>
+        <ul>
+          <li><b>Dashboard (1):</b> alinhamento e demonstração máximos; viável com dados simulados; originalidade média porque painéis são comuns — o diferencial vem da linha de base pessoal e do padrão combinado.</li>
+          <li><b>Autocuidado (8):</b> muito fácil e com ótima experiência, mas resolve só a adesão, não a interpretação da saúde.</li>
+          <li><b>Integrada (10):</b> maior impacto e evolução, porém difícil de entregar completa em 48 h.</li>
+          <li><b>Assistente (2), Preditivo (3), Gêmeo digital (4):</b> notas baixas de segurança porque podem gerar respostas ou previsões erradas sem dados e validação adequados.</li>
+          <li><b>Vestíveis (6):</b> depende de hardware real, difícil de demonstrar de forma confiável.</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="p8">
+      <h2>8. Seleção das três melhores propostas</h2>
+      <div class="cartoes">
+        <div class="cartao destaque"><h3>1º SpaceHealth AI (Dashboard inteligente)</h3><p><b>Diferencial:</b> linha de base pessoal + padrão combinado. <b>Tecnologia:</b> web estática + estatística robusta. <b>Complexidade:</b> média-baixa. <b>Risco:</b> excesso de alertas (mitigado com limiares e dias seguidos). <b>48 h:</b> sim. <b>Evolução:</b> sensores reais, backend, ML validado.</p></div>
+        <div class="cartao"><h3>2º AstroCare (Missões de autocuidado)</h3><p><b>Diferencial:</b> engajamento. <b>Tecnologia:</b> web simples. <b>Complexidade:</b> baixa. <b>Risco:</b> gamificação estimular esconder sintomas (mitigado premiando o registro, não o resultado). <b>48 h:</b> sim. <b>Evolução:</b> metas personalizadas pela equipe médica.</p></div>
+        <div class="cartao"><h3>3º Plataforma integrada (com AstroBody)</h3><p><b>Diferencial:</b> visão completa, corpo interativo. <b>Tecnologia:</b> React + FastAPI + SQLite. <b>Complexidade:</b> muito alta. <b>Risco:</b> não terminar. <b>48 h:</b> só parcialmente. <b>Evolução:</b> a maior.</p></div>
+      </div>
+      <p><b>Melhor equilíbrio:</b> o SpaceHealth AI. Ele entrega uma demonstração completa e confiável em 48 h e pode incorporar, de forma leve, o corpo interativo (AstroBody), o diário de bem-estar (AstroCare) e o pacote para telemedicina assíncrona — exatamente o que este protótipo faz.</p>
+    </section>
+
+    <section id="p9">
+      <h2>9. Solução recomendada: SpaceHealth AI</h2>
+      <div class="tabela-rolagem"><table><tbody>
+        <tr><th>Nome</th><td>SpaceHealth AI</td></tr>
+        <tr><th>Slogan</th><td>Perceber a mudança antes que ela vire problema.</td></tr>
+        <tr><th>Problema central</th><td>Mudanças graduais e combinadas na saúde passam despercebidas quando se olha cada medição isoladamente, longe da equipe médica.</td></tr>
+        <tr><th>Proposta de valor</th><td>Comparar a astronauta com ela mesma, explicar em linguagem simples o que mudou e indicar o protocolo aprovado — sem internet.</td></tr>
+        <tr><th>Público-alvo</th><td>Tripulantes de missões longas; equipe médica em terra; equipes de pesquisa em análogos (estações antárticas, habitats de simulação).</td></tr>
+        <tr><th>Funcionalidades</th><td>Visão geral; corpo interativo; histórico com comparação de períodos e correlações; diário de bem-estar e sintomas; alertas com explicação e prioridade; relatório, exportação e pacote de sincronização; registro de auditoria; revisão por profissional.</td></tr>
+        <tr><th>Jornada</th><td>Acordar → medições automáticas e registro manual (2 min) → ver o painel → se houver alerta, ler a explicação e o protocolo → decidir “acompanhar” ou “encaminhar” → relatório entra na fila para a Terra.</td></tr>
+      </tbody></table></div>
+      <h3>Wireframes descritivos (as 6 telas do protótipo)</h3>
+      <ol>
+        <li><b>Visão geral:</b> barra da missão (astronauta, dia, comunicação) · alertas relevantes · estado por sistema · cartões de indicadores com valor, estado, tendência e origem · tarefas pendentes · resumo semanal.</li>
+        <li><b>Corpo:</b> silhueta com regiões clicáveis e acessíveis por teclado (cabeça, tórax, abdome, membros, ambiente) e painel com indicadores, explicação e minigráfico.</li>
+        <li><b>Histórico:</b> gráfico com faixa da variação habitual, falhas marcadas com ✕, comparação entre períodos, correlação e tabela acessível.</li>
+        <li><b>Bem-estar:</b> escalas 1–5, sono, água, sintomas e anotações; histórico emocional; autocuidado.</li>
+        <li><b>Alertas:</b> prioridade, o que mudou, próximo passo pelo protocolo, botões “acompanhar” e “encaminhar”.</li>
+        <li><b>Relatório:</b> resumo, tabela de indicadores, qualidade dos dados, sintomas, exportação JSON/CSV/PDF, pacote de sincronização, revisão e auditoria.</li>
+      </ol>
+      <p class="mini">Cores sempre acompanhadas de ícone e texto (✓ ! ▲ ✕ –), contraste alto, navegação por teclado e tabelas como alternativa aos gráficos.</p>
+      <h3>Algoritmos (em <code>js/motor.js</code>, cobertos por testes)</h3>
+      <ul>
+        <li><b>Validação:</b> valor ausente → “sem medição”; fora da faixa física → “falha de sensor” e ignorado.</li>
+        <li><b>Linha de base pessoal:</b> mediana dos 7 primeiros dias válidos; escala = 1,4826 × desvio absoluto mediano (com mínimo por indicador).</li>
+        <li><b>Desvio:</b> (valor − mediana) ÷ escala, considerando só a direção que preocupa.</li>
+        <li><b>Tendência:</b> regressão linear dos últimos 7 dias; relevante se a mudança semanal ≥ 1,5 × escala e R² ≥ 0,5.</li>
+        <li><b>Estados:</b> atenção se desvio ≥ 2 ou tendência relevante; alerta se desvio ≥ 3 ou ≥ 2 por 3 dias seguidos.</li>
+        <li><b>Padrão combinado:</b> 3 ou mais indicadores de sono, recuperação e bem-estar alterados juntos → alerta de prioridade média; alta quando 2 ou mais estão em “alerta”.</li>
+      </ul>
+      <p class="mini">Isolation Forest, K-Means e modelos de previsão ficam para o futuro: exigem muito mais dados reais e validação, e são menos explicáveis.</p>
+      <h3>Exemplo de registro (fictício)</h3>
+<pre class="cartao" style="overflow:auto">{ "dia": 141, "data": "2031-04-01", "fc": 68, "vfc": 33, "sono": 6.0, "qsono": 2,
+  "humor": 3, "estresse": 4, "fadiga": 4, "spo2": 98, "co2": 3.5,
+  "sintomas": ["dificuldade para adormecer", "cansaço ao acordar", "irritabilidade"],
+  "origem": { "humor": "manual", "fc": "sensor" } }</pre>
+    </section>
+
+    <section id="p10">
+      <h2>10. Arquitetura técnica recomendada</h2>
+      <div class="arquitetura" role="img" aria-label="Diagrama: sensores e registro manual alimentam a validação, depois o motor de análise, depois interface e relatórios; a sincronização envia pacotes para a Terra quando há conexão.">
+        <div class="caixa"><b>1. Entrada</b>Sensores (FC, VFC, SpO₂, dosímetro, CO₂) · registro manual · testes periódicos</div>
+        <div class="caixa"><b>2. Validação</b>Faixas físicas · dados ausentes · origem da medição · auditoria</div>
+        <div class="caixa"><b>3. Análise</b>Linha de base · desvio · tendência · regras de alerta · correlações</div>
+        <div class="caixa"><b>4. Saída</b>Painel · corpo · histórico · alertas · relatório · pacote para a Terra</div>
+      </div>
+      <div class="tabela-rolagem" style="margin-top:1rem"><table>
+        <thead><tr><th>Componente</th><th>Protótipo (hoje)</th><th>Versão futura</th></tr></thead>
+        <tbody>
+          <tr><td>Interface</td><td>HTML/CSS/JS, SVG próprio</td><td>React + TypeScript + Tailwind + Recharts</td></tr>
+          <tr><td>Armazenamento</td><td>localStorage do navegador</td><td>SQLite a bordo; PostgreSQL em terra</td></tr>
+          <tr><td>Análise</td><td>Módulo JS testado (<code>motor.js</code>)</td><td>Python (Pandas, SciPy, scikit-learn) via FastAPI</td></tr>
+          <tr><td>Endpoints</td><td>—</td><td><code>POST /medicoes</code>, <code>GET /indicadores/{id}/serie</code>, <code>GET /alertas</code>, <code>POST /registros</code>, <code>GET /relatorios/{dia}</code>, <code>POST /sync</code></td></tr>
+          <tr><td>Sensores</td><td>Dados simulados</td><td>Adaptadores por equipamento com verificação de qualidade</td></tr>
+          <tr><td>Offline</td><td>Tudo roda no navegador</td><td>Serviço local a bordo; terra é opcional</td></tr>
+          <tr><td>Sincronização</td><td>Pacote JSON priorizado + fila simulada</td><td>Store-and-forward com confirmação de recebimento</td></tr>
+          <tr><td>Falhas</td><td>Valores inválidos ignorados e sinalizados</td><td>Redundância de sensores, alertas de falha</td></tr>
+          <tr><td>Segurança</td><td>Dados apenas no aparelho; nada enviado</td><td>Criptografia, controle de acesso por perfil, trilha de auditoria assinada</td></tr>
+        </tbody>
+      </table></div>
+      <p><b>Banco de dados (proposta):</b> <code>astronauta(id, nome, linha_base_json)</code> · <code>medicao(id, astronauta_id, indicador, valor, unidade, origem, momento, qualidade)</code> · <code>registro_bem_estar(id, astronauta_id, humor, estresse, fadiga, qsono, sintomas, nota, momento)</code> · <code>alerta(id, astronauta_id, tipo, prioridade, explicacao, decisao, momento)</code> · <code>evento_auditoria(id, ator, acao, detalhe, momento)</code> · <code>pacote_sync(id, conteudo, estado, criado, enviado)</code>.</p>
+    </section>
+
+    <section id="p11">
+      <h2>11. Estrutura do MVP</h2>
+      <div class="cartoes">
+        <div class="cartao"><h3>Essenciais</h3><ul><li>Painel com indicadores e estados</li><li>Entrada manual de dados</li><li>Armazenamento local</li><li>Histórico e gráficos</li><li>Tendência simples</li><li>Alertas demonstrativos com explicação</li><li>Dados simulados identificados</li></ul></div>
+        <div class="cartao"><h3>Desejáveis (incluídas)</h3><ul><li>Corpo interativo</li><li>Correlações com aviso</li><li>Relatório e exportação</li><li>Pacote de sincronização e modo offline</li><li>Auditoria e revisão profissional</li></ul></div>
+        <div class="cartao"><h3>Futuras</h3><ul><li>Sensores reais</li><li>Modelos de ML validados</li><li>Assistente com linguagem natural</li><li>Multitripulante e perfis de acesso</li><li>Limites definidos pela equipe médica</li></ul></div>
+      </div>
+    </section>
+
+    <section id="p12">
+      <h2>12. Cronograma de 48 horas (equipe de 4)</h2>
+      <p class="mini">Papéis: <b>A</b> líder/produto e apresentação · <b>B</b> dados e análise · <b>C</b> interface · <b>D</b> integração, testes e documentação.</p>
+      <div class="tabela-rolagem"><table>
+        <thead><tr><th>Etapa</th><th>Horas</th><th>Entregáveis</th><th>Responsável</th><th>Concluído quando</th></tr></thead>
+        <tbody>
+          <tr><td>1. Planejamento</td><td>0–4</td><td>Problema prioritário, solução, MVP, tecnologias, tarefas</td><td>A (todos)</td><td>Lista de funcionalidades essenciais aprovada</td></tr>
+          <tr><td>2. Dados</td><td>4–12</td><td>Fontes, dados sintéticos, indicadores, validações</td><td>B</td><td>30 dias de dados plausíveis e validados</td></tr>
+          <tr><td>3. Desenvolvimento</td><td>4–30</td><td>Interface, armazenamento, gráficos, regras de alerta</td><td>C, B, D</td><td>6 telas funcionando com os dados</td></tr>
+          <tr><td>4. Integração</td><td>30–40</td><td>Fluxos testados, consistência, correções</td><td>D (todos)</td><td>Testes passando e roteiro rodando do início ao fim</td></tr>
+          <tr><td>5. Apresentação</td><td>40–48</td><td>Roteiro, vídeo, README, impacto, limitações</td><td>A</td><td>Pitch de 3 min ensaiado e site publicado</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section id="p13">
+      <h2>13. Demonstração com dados simulados</h2>
+      <p class="mini"><b>Tudo fictício.</b> Não representa nenhuma pessoa ou situação clínica real.</p>
+      <ol>
+        <li><b>Dias 112–118:</b> a comandante Lia Moraes (fictícia), em trânsito para Marte, faz a rotina: medições ao acordar, diário de 2 minutos. Esses dias formam sua linha de base.</li>
+        <li><b>Dia 120:</b> treino de abrigo durante um evento solar simulado — alerta de radiação explicado e registrado.</li>
+        <li><b>Dia 123:</b> temperatura não medida — aparece como “sem medição” e vira tarefa pendente.</li>
+        <li><b>A partir do dia 128:</b> mudança de turno. O sono cai cerca de 0,1 h por dia: nenhum dia isolado parece preocupante.</li>
+        <li><b>Dia 131:</b> o software percebe que sono, VFC, FC de repouso e fadiga mudaram juntos → <b>padrão combinado, prioridade média</b>.</li>
+        <li><b>Dia 132:</b> o oxímetro desconecta (valor 0) → “falha de sensor”, valor ignorado, tarefa “repetir medição”.</li>
+        <li><b>Dia 133 em diante:</b> o padrão fica mais forte → <b>prioridade alta</b>. A explicação mostra os números e a orientação: consultar o protocolo aprovado de sono e fadiga.</li>
+        <li><b>Dia 141:</b> ela registra sintomas e uma nota, clica em “Encaminhar à equipe médica” e prepara o pacote. Sem comunicação, o pacote vai para a fila; quando a conexão volta, ele é enviado com o alerta em primeiro lugar.</li>
+      </ol>
+      <p><b>Como mostrar no site:</b> abra o <a href="index.html#painel">protótipo</a>, arraste o controle “Dia da missão” do dia 112 até o 141 e veja os alertas aparecerem; depois abra Alertas, Histórico (sono × VFC) e Relatório.</p>
+    </section>
+
+    <section id="p14">
+      <h2>14. Apresentação para os avaliadores</h2>
+      <h3>Roteiro de 3 minutos</h3>
+      <div class="tabela-rolagem"><table>
+        <thead><tr><th>Tempo</th><th>Parte</th><th>Fala/ação</th></tr></thead>
+        <tbody>
+          <tr><td>0:00–0:20</td><td>Contexto</td><td>Em Marte, a equipe médica está a minutos de distância e a comunicação nem sempre existe.</td></tr>
+          <tr><td>0:20–0:40</td><td>Dificuldades</td><td>Sono, isolamento, radiação, perda muscular: mudanças lentas que ninguém nota olhando um dia de cada vez.</td></tr>
+          <tr><td>0:40–1:00</td><td>Solução</td><td>SpaceHealth AI compara a astronauta com ela mesma e explica o que mudou.</td></tr>
+          <tr><td>1:00–2:00</td><td>Demonstração</td><td>Arrastar do dia 112 ao 141; alerta combinado; explicação; falha do oxímetro; encaminhar; pacote offline.</td></tr>
+          <tr><td>2:00–2:15</td><td>Tecnologias</td><td>Web offline, estatística robusta explicável, testes automatizados.</td></tr>
+          <tr><td>2:15–2:30</td><td>Fontes</td><td>NASA HRP e Human Research Roadmap; dados sintéticos identificados.</td></tr>
+          <tr><td>2:30–2:45</td><td>Benefícios</td><td>Autonomia, detecção precoce, relatórios prontos para a equipe médica.</td></tr>
+          <tr><td>2:45–3:00</td><td>Limitações e encerramento</td><td>Não diagnostica; precisa de validação clínica; próximos passos: sensores reais e limites definidos por médicos.</td></tr>
+        </tbody>
+      </table></div>
+      <div class="cartoes">
+        <div class="cartao"><h3>Pitch de 30 segundos</h3><p>A caminho de Marte, a equipe médica está a minutos de distância. O SpaceHealth AI compara cada medição da astronauta com o padrão dela mesma, percebe quando sono, recuperação e humor mudam juntos e explica o que fazer segundo o protocolo — mesmo sem internet. Não substitui o médico: ajuda a perceber a hora certa de chamá-lo.</p></div>
+        <div class="cartao"><h3>Pitch de 60 segundos</h3><p>Em missões longas, os riscos à saúde chegam devagar: o sono encurta alguns minutos por noite, a recuperação cai, o cansaço aumenta. Olhando um dia de cada vez, nada chama atenção. O SpaceHealth AI reúne sinais vitais, bem-estar e ambiente da nave, cria uma linha de base pessoal e mostra tendências e padrões combinados com explicações simples. Ele também detecta sensores com falha, funciona offline e organiza um pacote priorizado para a equipe médica na Terra. Na demonstração, com dados fictícios, ele percebe uma mudança de sono e recuperação dias antes de ela ficar evidente. Tudo é explicável, testado e pensado para nunca substituir o julgamento clínico.</p></div>
+      </div>
+      <h3>Perguntas prováveis dos avaliadores</h3>
+      <details class="cartao"><summary>Por que não usar machine learning?</summary><p>Não há dados reais rotulados de astronautas suficientes para treinar e validar um modelo confiável. Para decisões de saúde, regras estatísticas explicáveis são mais seguras no MVP. A arquitetura permite adicionar modelos depois, com validação.</p></details>
+      <details class="cartao"><summary>Os limites de alerta são clínicos?</summary><p>Não. São demonstrativos e baseados no desvio em relação à própria pessoa. Em uso real, seriam definidos pela equipe médica da missão.</p></details>
+      <details class="cartao"><summary>Como evitar excesso de alertas?</summary><p>Exigimos desvio grande ou persistência de 3 dias, agrupamos indicadores relacionados em um único alerta e usamos prioridades.</p></details>
+      <details class="cartao"><summary>E se um sensor falhar?</summary><p>Valores fora da faixa física são marcados como falha, ignorados nas análises e geram a tarefa de repetir a medição.</p></details>
+      <details class="cartao"><summary>Funciona sem internet?</summary><p>Sim. Depois de carregado, o site roda inteiro no navegador. Registros ficam no aparelho e pacotes para a Terra entram em fila.</p></details>
+      <details class="cartao"><summary>E a privacidade?</summary><p>No protótipo nada sai do aparelho. Na versão futura: criptografia, perfis de acesso e auditoria. O diário emocional é voluntário e o sistema não infere diagnósticos psicológicos.</p></details>
+      <details class="cartao"><summary>De onde vêm os dados?</summary><p>São sintéticos, gerados com semente fixa e marcados como fictícios. As fontes da NASA serviram para escolher indicadores, não para gerar valores clínicos.</p></details>
+    </section>
+
+    <section id="p15">
+      <h2>15. Limitações, riscos e evolução futura</h2>
+      <div class="cartoes">
+        <div class="cartao"><h3>Limitações</h3><ul><li>Dados sintéticos; nenhuma validação clínica.</li><li>Linha de base com apenas 7 dias.</li><li>Um único astronauta; dados só no navegador.</li><li>Autorrelatos sujeitos a viés.</li></ul></div>
+        <div class="cartao"><h3>Riscos</h3><ul><li>Falso negativo: confiança indevida → aviso permanente e protocolo sempre visível.</li><li>Falso positivo: ansiedade → explicações e prioridades.</li><li>Gamificação esconder sintomas → não premiamos resultados.</li></ul></div>
+        <div class="cartao"><h3>Evolução</h3><ul><li>Sensores reais e monitoramento contínuo</li><li>Modelos individualizados e preditivos validados</li><li>Integração com sistemas médicos e equipes em terra</li><li>Missões lunares e marcianas; computadores embarcados e dispositivos móveis</li><li>Análise multimodal, protocolos personalizados, mais acessibilidade</li></ul></div>
+      </div>
+      <p><b>Antes de qualquer uso real:</b> definição de limites com médicos aeroespaciais → testes com dados reais retrospectivos → estudos em análogos (habitats de simulação, estações polares) → verificação e validação de software para sistemas críticos → avaliação de usabilidade com tripulantes → certificação pelos processos da agência.</p>
+      <p class="mini">Estrutura sugerida do README: visão geral · demonstração (link) · como usar · como funciona (algoritmos) · dados fictícios · arquitetura · testes · limitações · fontes · equipe.</p>
+    </section>
+  </main>
+  <footer class="rodape"><p><a href="index.html">Voltar ao protótipo</a> · <a href="https://github.com/monica1602/Saude-Astronautas">Código no GitHub</a></p></footer>
+  <script type="module">
+    import { CRITERIOS, SOLUCOES, ranking } from './js/projeto.js';
+    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const r = ranking();
+    const pos = Object.fromEntries(r.map((s, i) => [s.id, i + 1]));
+    document.getElementById('lista-solucoes').innerHTML = SOLUCOES.map((s) => `<div class="cartao${pos[s.id] === 1 ? ' destaque' : ''}"><h3>${s.id}. ${esc(s.nome)}</h3><p class="mini">${esc(s.en)}</p><p>${esc(s.resumo)}</p><p class="mini"><b>Exemplo:</b> ${esc(s.exemplo)}</p></div>`).join('');
+    const campos = [['problema', 'Problema'], ['funcionalidades', 'Funcionalidades'], ['indicadores', 'Indicadores'], ['tecnologias', 'Tecnologias'], ['ia', 'Inteligência artificial'], ['hardware', 'Dependência de hardware'], ['conectividade', 'Conectividade'], ['dificuldade', 'Dificuldade'], ['hackathon', 'Viabilidade em 48 h'], ['diferencial', 'Diferencial'], ['exemplo', 'Exemplo prático']];
+    document.getElementById('fichas').innerHTML = SOLUCOES.map((s) => `<details class="cartao"><summary>${s.id}. ${esc(s.nome)} / ${esc(s.en)}</summary><table><tbody>${campos.map(([k, n]) => `<tr><th>${n}</th><td>${esc(s[k])}</td></tr>`).join('')}</tbody></table></details>`).join('');
+    document.getElementById('matriz').innerHTML = `<table><thead><tr><th>Solução</th>${CRITERIOS.map((c) => `<th class="num" title="${esc(c.nome)}">${esc(c.nome)}<br><span class="mini">${c.peso}%</span></th>`).join('')}<th class="num">Pontuação</th></tr></thead><tbody>${r.map((s) => `<tr><td>${s.id}. ${esc(s.nome)}</td>${s.notas.map((n) => `<td class="num">${n}</td>`).join('')}<td class="num"><b>${s.pontuacao.toFixed(2).replace('.', ',')}</b></td></tr>`).join('')}</tbody></table>`;
+    document.getElementById('ranking').innerHTML = `<ol>${r.map((s) => `<li><b>${esc(s.nome)}</b> — ${s.pontuacao.toFixed(2).replace('.', ',')}<div class="barra" style="width:${(s.pontuacao / 5) * 100}%" aria-hidden="true"></div></li>`).join('')}</ol>`;
+  </script>
+</body>
+</html>
