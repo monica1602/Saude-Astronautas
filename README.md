@@ -4,8 +4,8 @@
 
 Protótipo para o desafio **“Create a Health Monitoring Software for Astronauts”** do NASA Space Apps Challenge 2026.
 
-- **Site:** https://monica1602.github.io/Sa-de-Astronautas/
-- **Projeto completo** (10 soluções, matriz comparativa, arquitetura, MVP, plano de 48 h, pitch): https://monica1602.github.io/Sa-de-Astronautas/projeto.html
+- **Site:** https://monica1602.github.io/Saude-Astronautas/
+- **Projeto completo** (10 soluções, matriz comparativa, arquitetura, MVP, plano de 48 h, pitch): https://monica1602.github.io/Saude-Astronautas/projeto.html
 
 > **Todos os dados são fictícios.** Este software não é dispositivo médico, não faz diagnóstico e não substitui o protocolo médico da missão nem a equipe médica.
 
@@ -88,7 +88,7 @@ node --test tests/*.test.mjs  # Node 18 ou superior
 1. No GitHub, abra o repositório → **Settings** → **Pages**.
 2. Em **Source**, escolha **Deploy from a branch**.
 3. Em **Branch**, escolha **main** e a pasta **/ (root)** → **Save**.
-4. Após 1–2 minutos o site aparece em https://monica1602.github.io/Sa-de-Astronautas/
+4. Após 1–2 minutos o site aparece em https://monica1602.github.io/Saude-Astronautas/
 
 ## Limitações
 
