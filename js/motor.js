@@ -72,8 +72,8 @@ export function serie(dados, chave, ate = dados.length - 1) {
 }
 
 // Linha de base individual: primeiros N valores válidos do próprio astronauta.
-export function linhaDeBase(dados, chave, n = LIMIARES.diasBase) {
-  const vals = serie(dados, chave).slice(0, n).map((p) => p.v);
+export function linhaDeBase(dados, chave, ate = dados.length - 1, n = LIMIARES.diasBase) {
+  const vals = serie(dados, chave, ate).slice(0, n).map((p) => p.v);
   if (vals.length < 3) return null;
   const med = mediana(vals);
   const escala = Math.max(1.4826 * mad(vals), INDICADORES[chave].escalaMin);
@@ -115,7 +115,7 @@ export function tendencia(dados, chave, ate, janela = LIMIARES.janelaTendencia) 
   const pts = serie(dados, chave, ate).filter((p) => p.i > ate - janela);
   const r = regressao(pts.map((p) => ({ x: p.i, y: p.v })));
   if (!r) return null;
-  const base = linhaDeBase(dados, chave);
+  const base = linhaDeBase(dados, chave, ate);
   const porSemana = r.inclinacao * 7;
   const relevante = base ? Math.abs(porSemana) >= base.escala * 1.5 && r2Ok(r.r2) : false;
   let sentido = 'estável';
@@ -137,7 +137,7 @@ export function avaliar(dados, chave, ate = dados.length - 1) {
   }
   const reg = dados[ate] || {};
   const q = qualidade(chave, reg[chave]);
-  const base = linhaDeBase(dados, chave);
+  const base = linhaDeBase(dados, chave, ate);
   const tend = tendencia(dados, chave, ate);
   const res = { chave, ind, valor: reg[chave], qualidade: q, base, tend, z: null, zp: null, seguidos: 0, estado: 'estavel', origem: reg.origem?.[chave] || reg.origemPadrao || 'sensor' };
   if (q === 'ausente') { res.estado = 'sem_dados'; return res; }

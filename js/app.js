@@ -128,7 +128,7 @@ function renderHistorico() {
   if (k2 && k2 !== k) html += `<h2>${esc(INDICADORES[k2].nome)} (${esc(INDICADORES[k2].unidade)})</h2><div class="grafico">${graficoLinha(dados, k2, dia, { altura: 180 })}</div>`;
   $('#h-grafico').innerHTML = html;
 
-  const b = linhaDeBase(dados, k);
+  const b = linhaDeBase(dados, k, dia);
   const c = compararPeriodos(dados, k, [0, 6], [Math.max(7, dia - 6), dia]);
   const a = avaliar(dados, k, dia);
   $('#h-periodos').innerHTML = `<table><tbody>

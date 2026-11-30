@@ -103,3 +103,9 @@ test('pesos somam 100% e ranking coloca o dashboard em primeiro', () => {
   assert.equal(pontuacao([5, 5, 5, 5, 5, 5, 5, 5, 5, 5]), 5);
   assert.equal(ranking()[0].id, 1);
 });
+
+test('linha de base usa só dias até o dia exibido', () => {
+  assert.equal(M.avaliar(dados, 'fc', 0).estado, 'sem_base');
+  assert.equal(M.linhaDeBase(dados, 'fc', 1), null);
+  assert.equal(M.linhaDeBase(dados, 'fc', 2).n, 3);
+});

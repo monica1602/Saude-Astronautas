@@ -6,7 +6,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 
 export function graficoLinha(dados, chave, ate, { altura = 240, largura = 760, marcarDia = true, compacto = false } = {}) {
   const ind = INDICADORES[chave];
-  const base = linhaDeBase(dados, chave);
+  const base = linhaDeBase(dados, chave, ate);
   const pts = [];
   const falhas = [];
   for (let i = 0; i <= ate; i++) {
