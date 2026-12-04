@@ -6,6 +6,7 @@ Protótipo para o desafio **“Create a Health Monitoring Software for Astronaut
 
 - **Site:** https://monica1602.github.io/Saude-Astronautas/
 - **Projeto completo** (10 soluções, matriz comparativa, arquitetura, MVP, plano de 48 h, pitch): https://monica1602.github.io/Saude-Astronautas/projeto.html
+- **Apresentação em slides:** [PDF](apresentacao/SpaceHealth-AI-apresentacao.pdf) · [PowerPoint editável](apresentacao/SpaceHealth-AI-apresentacao.pptx)
 
 > **Todos os dados são fictícios.** Este software não é dispositivo médico, não faz diagnóstico e não substitui o protocolo médico da missão nem a equipe médica.
 
